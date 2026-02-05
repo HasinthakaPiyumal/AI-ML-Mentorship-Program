@@ -1,4 +1,5 @@
-## Fun Activity 01: Image Generation Using an AI Model
+
+## Activity: Image Generation Using an AI Model
 
 ### Objective
 Generate an image from a text prompt using a pretrained AI model.
@@ -46,3 +47,75 @@ Run the following code in a new cell:
 ```python
 import os
 os.environ["HUGGINGFACE_HUB_TOKEN"] = "PASTE_YOUR_TOKEN_HERE"
+````
+
+---
+
+### Step 3: Install Required Libraries
+
+Run this code:
+
+```python
+!pip install diffusers transformers accelerate torch
+```
+
+---
+
+### Step 4: Import Libraries
+
+```python
+import torch
+from diffusers import StableDiffusionPipeline
+```
+
+---
+
+### Step 5: Load the Image Generation Model
+
+```python
+model_id = "runwayml/stable-diffusion-v1-5"
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    model_id,
+    torch_dtype=torch.float16
+)
+
+pipe = pipe.to("cuda")
+```
+
+Wait until the model finishes downloading.
+
+---
+
+### Step 6: Generate an Image
+
+```python
+prompt = "A futuristic robot learning artificial intelligence, digital art"
+
+image = pipe(prompt).images[0]
+image
+```
+
+---
+
+### Expected Output
+
+* An AI-generated image based on the given text prompt
+* The image will be displayed below the code cell
+
+---
+
+### Learning Outcomes
+
+* Create and use a Hugging Face access token
+* Use Google Colab with GPU support
+* Run a pretrained image generation model
+* Understand text-to-image generation workflow
+
+---
+
+### Submission Requirements
+
+* Screenshot of the generated image
+* Text prompt used
+* Confirmation that a Hugging Face token was created
